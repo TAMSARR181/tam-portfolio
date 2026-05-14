@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un projet – Admin{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <a href="{{ url_for('admin.dashboard') }}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Dashboard
+            </a>
+            <h1 class="page-title">Ajouter un <span class="accent">Projet</span></h1>
+        </div>
+    </div>
+</section>
+
+<section class="admin-section section">
+    <div class="container">
+        <div class="form-card">
+            <form method="POST" action="{{ url_for('admin.add_project') }}"
+                  enctype="multipart/form-data">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Titre du projet</label>
+                    <input type="text" name="title"
+                           placeholder="Ex: Implémentation d'IPSec Site-to-Site"
+                           required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Thématique</label>
+                        <select name="theme" required>
+                            <option value="">-- Choisir --</option>
+                            {% for t in themes %}
+                            <option value="{{ t }}">
+                                {% if t == 'cryptographie' %}🔐 Cryptographie
+                                {% elif t == 'reseaux' %}🌐 Réseaux & Sécurité
+                                {% elif t == 'audit' %}📋 Audit & Conformité
+                                {% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-graduation-cap"></i> Niveau</label>
+                        <select name="level" required>
+                            <option value="">-- Choisir --</option>
+                            {% for l in levels %}
+                            <option value="{{ l }}">{{ l }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea name="description" rows="5"
+                              placeholder="Description détaillée du projet..."
+                              required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-wrench"></i> Outils utilisés</label>
+                    <input type="text" name="tools"
+                           placeholder="Ex: Wireshark, Python, Nessus (séparés par des virgules)" />
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-pdf"></i> Rapport PDF</label>
+                    <div class="file-upload">
+                        <input type="file" name="pdf" id="pdfInput"
+                               accept=".pdf" />
+                        <label for="pdfInput" class="file-upload-label">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                            <span id="fileLabel">Choisir un fichier PDF</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">
+                        <i class="fas fa-plus"></i> Ajouter le projet
+                    </button>
+                    <a href="{{ url_for('admin.manage_projects') }}"
+                       class="btn btn--outline">
+                        Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById("pdfInput").addEventListener("change", function() {
+    const label = document.getElementById("fileLabel");
+    label.textContent = this.files[0] ? this.files[0].name : "Choisir un fichier PDF";
+});
+</script>
+{% endblock %}

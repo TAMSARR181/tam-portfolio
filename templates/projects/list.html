@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Projets – Tam SARR{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <span class="section-tag">// Projects</span>
+            <h1 class="page-title">Mes <span class="accent">Projets</span></h1>
+            <p class="page-subtitle">Travaux académiques et pratiques en cybersécurité</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section section">
+    <div class="container">
+
+        <!-- Filtres -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-th"></i> Tous
+            </button>
+            <button class="filter-btn" data-filter="cryptographie">
+                <i class="fas fa-lock"></i> Cryptographie
+            </button>
+            <button class="filter-btn" data-filter="reseaux">
+                <i class="fas fa-network-wired"></i> Réseaux & Sécurité
+            </button>
+            <button class="filter-btn" data-filter="audit">
+                <i class="fas fa-clipboard-check"></i> Audit & Conformité
+            </button>
+        </div>
+
+        <!-- Projets par thématique -->
+        {% for theme_key, theme_data in projects_by_theme.items() %}
+        <div class="theme-section" id="theme-{{ theme_key }}">
+            <div class="theme-header">
+                <div class="theme-title-group">
+                    <span class="theme-icon">{{ theme_data.info.icon }}</span>
+                    <h2 class="theme-title theme-title--{{ theme_data.info.color }}">
+                        {{ theme_data.info.label }}
+                    </h2>
+                </div>
+                <span class="theme-count">
+                    {{ theme_data.projects | length }} projet(s)
+                </span>
+            </div>
+
+            {% if theme_data.projects %}
+            <div class="projects-grid">
+                {% for project in theme_data.projects %}
+                <article class="project-card project-card--{{ project.theme_color }}"
+                         data-theme="{{ project.theme }}">
+
+                    <div class="project-card-header">
+                        <div class="project-badges">
+                            <span class="badge badge--{{ project.theme_color }}">
+                                {{ project.theme_label }}
+                            </span>
+                            <span class="badge badge--level">
+                                {{ project.level }}
+                            </span>
+                        </div>
+                        {% if project.has_pdf %}
+                        <span class="pdf-indicator" title="Rapport PDF disponible">
+                            <i class="fas fa-file-pdf"></i>
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">
+                        {{ project.description | truncate(120) }}
+                    </p>
+
+                    {% if project.tools %}
+                    <div class="project-tools">
+                        {% for tool in project.tools.split(',') %}
+                        <span class="tool-tag">{{ tool.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <a href="{{ url_for('projects.project_detail', project_id=project.id) }}"
+                       class="project-link">
+                        Voir le détail <i class="fas fa-arrow-right"></i>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <p>Aucun projet dans cette thématique pour le moment.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Filtre par thématique
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".theme-section").forEach(section => {
+            if (filter === "all" || section.id === `theme-${filter}`) {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

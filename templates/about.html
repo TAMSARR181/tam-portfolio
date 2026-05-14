@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block title %}À propos – Hamza SARR{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════ PAGE HEADER -->
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <span class="section-tag">// About me</span>
+            <h1 class="page-title">À <span class="accent">propos</span></h1>
+            <p class="page-subtitle">Mon parcours, ma vision et mes ambitions</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ PROFIL -->
+<section class="about-section section">
+    <div class="container">
+        <div class="about-grid">
+
+            <!-- Colonne gauche : carte profil -->
+            <div class="about-profile">
+                <div class="profile-card">
+
+                    <!-- Avatar -->
+                    <div class="profile-avatar">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-inner">
+                            <i class="fas fa-user-shield avatar-icon"></i>
+                        </div>
+                        <div class="avatar-status">
+                            <span class="status-dot"></span>
+                            <span>Disponible</span>
+                        </div>
+                    </div>
+
+                    <!-- Infos -->
+                    <h2 class="profile-name">Tam SARR</h2>
+                    <p class="profile-title">M2 TDSI – Cybersécurité & Cryptographie</p>
+
+                    <div class="profile-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Dakar, Sénégal</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Master 2 en cours</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Stage / Alternance</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-language"></i>
+                            <span>Français, Anglais</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-socials">
+                        <a href="#" class="social-btn" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="mailto:tamsarr750@gmail.com" class="social-btn" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:tamsarr750@gmail.com" class="social-btn" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Niveaux de langues -->
+                <div class="lang-card">
+                    <h4><i class="fas fa-language"></i> Langues</h4>
+                    <div class="lang-item">
+                        <span class="lang-name">Français</span>
+                        <div class="lang-bar">
+                            <div class="lang-fill" style="width: 100%"></div>
+                        </div>
+                        <span class="lang-level">Natif</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Anglais</span>
+                        <div class="lang-bar">
+                            <div class="lang-fill" style="width: 70%"></div>
+                        </div>
+                        <span class="lang-level">Intermédiaire</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Wolof</span>
+                        <div class="lang-bar">
+                            <div class="lang-fill" style="width: 100%"></div>
+                        </div>
+                        <span class="lang-level">Natif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne droite : contenu -->
+            <div class="about-content">
+
+                <!-- Présentation -->
+                <div class="about-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">👤</span> Qui suis-je ?
+                    </h3>
+                    <p>
+                        Étudiant en <strong>Master 2 TDSI – Mathématiques, Cryptographie
+                        et Sécurité de l'Information</strong>, je me spécialise dans les
+                        domaines de la <span class="highlight">cybersécurité</span>,
+                        de la <span class="highlight">cryptographie</span> et de
+                        l'ingénierie de la sécurité des systèmes d'information.
+                    </p>
+                    <p>
+                        Mon parcours académique est centré sur des disciplines
+                        fondamentales telles que la <strong>théorie des nombres</strong>,
+                        la <strong>cryptanalyse</strong>, les <strong>codes correcteurs</strong>,
+                        ainsi que la sécurité des réseaux et des systèmes. J'ai également
+                        des compétences en développement avec des langages comme
+                        <strong>Python</strong>, <strong>Java</strong> et
+                        <strong>Java EE</strong>, ce qui me permet d'implémenter
+                        des solutions de sécurité concrètes.
+                    </p>
+                </div>
+
+                <!-- Objectif -->
+                <div class="about-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">🎯</span> Mon Objectif
+                    </h3>
+                    <div class="objective-box">
+                        <p>
+                            Mon objectif est de devenir un
+                            <strong>ingénieur en cybersécurité / SOC analyst</strong>,
+                            capable de concevoir, analyser et sécuriser des systèmes
+                            d'information face aux menaces modernes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Parcours académique -->
+                <div class="about-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">🎓</span> Parcours Académique
+                    </h3>
+                    <div class="timeline">
+
+                        <div class="timeline-item timeline-item--active">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2025 – En cours</span>
+                                <h4>Master 2 – TDSI</h4>
+                                <p>Mathématiques, Cryptographie et Sécurité
+                                   de l'Information</p>
+                                <div class="timeline-tags">
+                                    <span>Cryptanalyse</span>
+                                    <span>Audit ISO</span>
+                                    <span>EBIOS RM</span>
+                                    <span>SIEM/SOC</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2024 – 2025</span>
+                                <h4>Master 1 – TDSI</h4>
+                                <p>Sécurité des réseaux, protocoles et
+                                   cryptographie appliquée</p>
+                                <div class="timeline-tags">
+                                    <span>IPSec/VPN</span>
+                                    <span>PKI</span>
+                                    <span>IDS/IPS</span>
+                                    <span>Wireshark</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Antérieur</span>
+                                <h4>Licence – Mathématiques & Informatique</h4>
+                                <p>Fondements mathématiques, algorithmique
+                                   et programmation</p>
+                                <div class="timeline-tags">
+                                    <span>Python</span>
+                                    <span>Java</span>
+                                    <span>Algèbre</span>
+                                    <span>Analyse</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Domaines de compétences résumés -->
+                <div class="about-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">🛡️</span> Domaines de Compétences
+                    </h3>
+                    <div class="competences-grid">
+                        <div class="comp-item comp-item--purple">
+                            <i class="fas fa-lock"></i>
+                            <span>Cryptographie & Cryptanalyse</span>
+                        </div>
+                        <div class="comp-item comp-item--blue">
+                            <i class="fas fa-network-wired"></i>
+                            <span>Sécurité des Réseaux</span>
+                        </div>
+                        <div class="comp-item comp-item--cyan">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Audit & Conformité</span>
+                        </div>
+                        <div class="comp-item comp-item--green">
+                            <i class="fas fa-bug"></i>
+                            <span>Ethical Hacking</span>
+                        </div>
+                        <div class="comp-item comp-item--purple">
+                            <i class="fas fa-code"></i>
+                            <span>Développement Sécurisé</span>
+                        </div>
+                        <div class="comp-item comp-item--blue">
+                            <i class="fas fa-square-root-variable"></i>
+                            <span>Mathématiques & Algèbre</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="about-actions">
+                    <a href="{{ url_for('projects.list_projects') }}"
+                       class="btn btn--primary">
+                        <i class="fas fa-folder-open"></i> Voir mes projets
+                    </a>
+                    <a href="{{ url_for('main.skills') }}"
+                       class="btn btn--outline">
+                        <i class="fas fa-shield-halved"></i> Mes compétences
+                    </a>
+                    <a href="{{ url_for('contact.contact') }}"
+                       class="btn btn--ghost">
+                        <i class="fas fa-envelope"></i> Me contacter
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

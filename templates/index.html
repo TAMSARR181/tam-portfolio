@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% block title %}Tam SARR – Cybersécurité & Cryptographie{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════ HERO -->
+<section class="hero">
+
+    <!-- Grille de fond animée -->
+    <div class="hero-grid"></div>
+
+    <!-- Particules flottantes -->
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-container">
+
+        <!-- Texte principal -->
+        <div class="hero-text">
+
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Disponible pour stage / alternance</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-greeting">Bonjour, je suis</span>
+                <span class="hero-name">Tam <span class="accent">SARR</span></span>
+                <span class="hero-role">
+                    <span class="typed-text" id="typedText"></span>
+                    <span class="typed-cursor">|</span>
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                Étudiant en <strong>Master 2 TDSI</strong> spécialisé en
+                <span class="highlight">Cryptographie</span>,
+                <span class="highlight">Sécurité des Réseaux</span> et
+                <span class="highlight">Audit de Sécurité</span>.
+                Passionné par la protection des systèmes d'information
+                face aux menaces modernes.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ url_for('projects.list_projects') }}" class="btn btn--primary">
+                    <i class="fas fa-folder-open"></i>
+                    Voir mes projets
+                </a>
+                <a href="{{ url_for('contact.contact') }}" class="btn btn--outline">
+                    <i class="fas fa-envelope"></i>
+                    Me contacter
+                </a>
+            </div>
+
+            <!-- Stats rapides -->
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Projets</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">M2</span>
+                    <span class="stat-label">Niveau</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Domaines</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terminal animé -->
+        <div class="hero-terminal">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot dot--red"></span>
+                    <span class="dot dot--yellow"></span>
+                    <span class="dot dot--green"></span>
+                </div>
+                <span class="terminal-title">tam@soc:~$</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-line">
+                    <span class="t-prompt">tam@soc:~$</span>
+                    <span class="t-cmd" id="tCmd1"></span>
+                </div>
+                <div class="terminal-output" id="tOut1" style="display:none;">
+                    <p class="t-green">✔ Cryptographie asymétrique</p>
+                    <p class="t-green">✔ Sécurité des réseaux</p>
+                    <p class="t-green">✔ Audit & Conformité ISO</p>
+                    <p class="t-green">✔ Ethical hacking</p>
+                </div>
+
+                <div class="terminal-line" id="tLine2" style="display:none;">
+                    <span class="t-prompt">tam@soc:~$</span>
+                    <span class="t-cmd" id="tCmd2"></span>
+                </div>
+                <div class="terminal-output" id="tOut2" style="display:none;">
+                    <p class="t-blue">🎓 M2 TDSI – Cryptographie & Sécurité</p>
+                    <p class="t-blue">📍 Dakar, Sénégal</p>
+                    <p class="t-blue">🎯 Objectif : SOC Analyst / Ingénieur Cybersécurité</p>
+                </div>
+
+                <div class="terminal-line" id="tLine3" style="display:none;">
+                    <span class="t-prompt">tam@soc:~$</span>
+                    <span class="t-cmd" id="tCmd3"></span>
+                    <span class="t-cursor" id="tCursor">▋</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+        <span>Défiler</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ DOMAINES -->
+<section class="domains section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">// Expertise</span>
+            <h2 class="section-title">Mes Domaines</h2>
+        </div>
+
+        <div class="domains-grid">
+
+            <div class="domain-card domain-card--purple">
+                <div class="domain-icon">🔐</div>
+                <h3>Cryptographie</h3>
+                <p>Chiffrement, protocoles cryptographiques, cryptanalyse et codes correcteurs d'erreurs.</p>
+                <ul class="domain-tags">
+                    <li>RSA / AES</li>
+                    <li>Théorie des nombres</li>
+                    <li>PKI / SSL</li>
+                </ul>
+                <a href="{{ url_for('projects.list_projects') }}?theme=cryptographie"
+                   class="domain-link">
+                    Voir projets <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="domain-card domain-card--blue">
+                <div class="domain-icon">🌐</div>
+                <h3>Réseaux & Sécurité</h3>
+                <p>Sécurisation des infrastructures réseau, analyse de trafic, détection d'intrusion.</p>
+                <ul class="domain-tags">
+                    <li>IDS/IPS</li>
+                    <li>SIEM / SOC</li>
+                    <li>VPN / IPSec</li>
+                </ul>
+                <a href="{{ url_for('projects.list_projects') }}?theme=reseaux"
+                   class="domain-link">
+                    Voir projets <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="domain-card domain-card--cyan">
+                <div class="domain-icon">📋</div>
+                <h3>Audit & Conformité</h3>
+                <p>Analyse de risques, conformité aux normes internationales et gestion des incidents.</p>
+                <ul class="domain-tags">
+                    <li>ISO 27002</li>
+                    <li>EBIOS RM</li>
+                    <li>OWASP TOP 10</li>
+                </ul>
+                <a href="{{ url_for('projects.list_projects') }}?theme=audit"
+                   class="domain-link">
+                    Voir projets <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ CTA -->
+<section class="cta section">
+    <div class="container">
+        <div class="cta-box">
+            <div class="cta-glow"></div>
+            <div class="cta-content">
+                <h2>Intéressé par mon profil ?</h2>
+                <p>Je suis disponible pour des stages, alternances ou collaborations
+                   en cybersécurité et cryptographie.</p>
+                <div class="cta-actions">
+                    <a href="{{ url_for('contact.contact') }}" class="btn btn--primary">
+                        <i class="fas fa-paper-plane"></i> Me contacter
+                    </a>
+                    <a href="{{ url_for('main.about') }}" class="btn btn--ghost">
+                        <i class="fas fa-user"></i> En savoir plus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+// ── Texte animé (typed effect) ────────────────────────────────────────────────
+const roles = [
+    "Étudiant M2 Cybersécurité",
+    "Futur SOC Analyst",
+    "Passionné de Cryptographie",
+    "Ingénieur Sécurité en devenir",
+];
+let roleIndex = 0, charIndex = 0, isDeleting = false;
+
+function typeEffect() {
+    const el   = document.getElementById("typedText");
+    const role = roles[roleIndex];
+
+    if (!isDeleting) {
+        el.textContent = role.slice(0, ++charIndex);
+        if (charIndex === role.length) {
+            isDeleting = true;
+            setTimeout(typeEffect, 1800);
+            return;
+        }
+    } else {
+        el.textContent = role.slice(0, --charIndex);
+        if (charIndex === 0) {
+            isDeleting = false;
+            roleIndex  = (roleIndex + 1) % roles.length;
+        }
+    }
+    setTimeout(typeEffect, isDeleting ? 60 : 90);
+}
+typeEffect();
+
+// ── Terminal animé ─────────────────────────────────────────────────────────────
+function typeTerminal(elId, text, cb, speed = 60) {
+    const el = document.getElementById(elId);
+    let i = 0;
+    const t = setInterval(() => {
+        el.textContent += text[i++];
+        if (i >= text.length) { clearInterval(t); if (cb) cb(); }
+    }, speed);
+}
+
+setTimeout(() => {
+    typeTerminal("tCmd1", "cat competences.txt", () => {
+        document.getElementById("tOut1").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("tLine2").style.display = "flex";
+            typeTerminal("tCmd2", "whoami --details", () => {
+                document.getElementById("tOut2").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("tLine3").style.display = "flex";
+                    typeTerminal("tCmd3", "ls projets/ --all", null, 70);
+                }, 600);
+            });
+        }, 800);
+    });
+}, 1000);
+
+// ── Particules de fond ─────────────────────────────────────────────────────────
+const container = document.getElementById("particles");
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        animation-delay:${Math.random()*6}s;
+        animation-duration:${4 + Math.random()*6}s;
+        width:${2 + Math.random()*3}px;
+        height:${2 + Math.random()*3}px;
+        opacity:${0.2 + Math.random()*0.5};
+    `;
+    container.appendChild(p);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Compétences – Hamza SARR{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <span class="section-tag">// Skills</span>
+            <h1 class="page-title">Mes <span class="accent">Compétences</span></h1>
+            <p class="page-subtitle">Expertise technique acquise tout au long de mon parcours</p>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section section">
+    <div class="container">
+        <div class="skills-grid">
+            {% for category, data in skills.items() %}
+            <div class="skill-card skill-card--{{ data.color }}">
+                <div class="skill-card-header">
+                    <span class="skill-icon">{{ data.icon }}</span>
+                    <h3>{{ category }}</h3>
+                </div>
+                <ul class="skill-list">
+                    {% for skill in data.skill_list %}
+                    <li class="skill-item">
+                        <span class="skill-bullet">▹</span>
+                        {{ skill }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Outils & Technologies -->
+        <div class="tools-section">
+            <div class="section-header">
+                <span class="section-tag">// Tools</span>
+                <h2 class="section-title">Outils & Technologies</h2>
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- ← CORRECTION ICI : liste de dicts au lieu de tuples -->
+                {% set tools = [
+                    {"icon": "fab fa-python",  "name": "Python",     "color": "green"},
+                    {"icon": "fab fa-java",    "name": "Java",       "color": "blue"},
+                    {"icon": "fas fa-flask",   "name": "Flask",      "color": "purple"},
+                    {"icon": "fab fa-linux",   "name": "Linux",      "color": "cyan"},
+                    {"icon": "fab fa-github",  "name": "GitHub",     "color": "blue"},
+                    {"icon": "fas fa-shield",  "name": "Wireshark",  "color": "blue"},
+                    {"icon": "fas fa-bug",     "name": "Metasploit", "color": "red"},
+                    {"icon": "fas fa-lock",    "name": "Nessus",     "color": "purple"},
+                    {"icon": "fas fa-database","name": "SQLite",     "color": "cyan"},
+                    {"icon": "fas fa-cloud",   "name": "Azure AD",   "color": "blue"},
+                    {"icon": "fas fa-fire",    "name": "Wazuh/SIEM", "color": "orange"},
+                    {"icon": "fas fa-key",     "name": "PKI/SSL",    "color": "green"},
+                    {"icon": "fas fa-network-wired","name": "FortiGate","color": "red"},
+                    {"icon": "fas fa-server",  "name": "PacketFence","color": "cyan"},
+                ] %}
+
+                {% for tool in tools %}
+                <div class="tool-badge tool-badge--{{ tool.color }}">
+                    <i class="{{ tool.icon }}"></i>
+                    <span>{{ tool.name }}</span>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

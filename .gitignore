@@ -1,0 +1,26 @@
+# Variables d'environnement (contient tes mots de passe !)
+.env
+
+# Base de données locale
+*.db
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# PDFs uploadés (trop lourds pour GitHub)
+static/pdfs/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Éditeurs de code
+.vscode/
+.idea/

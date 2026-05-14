@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} – Tam SARR{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <a href="{{ url_for('projects.list_projects') }}" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour aux projets
+            </a>
+            <div class="project-header-badges">
+                <span class="badge badge--{{ project.theme_color }}">
+                    {{ project.theme_label }}
+                </span>
+                <span class="badge badge--level">{{ project.level }}</span>
+            </div>
+            <h1 class="page-title">{{ project.title }}</h1>
+        </div>
+    </div>
+</section>
+
+<section class="project-detail section">
+    <div class="container">
+        <div class="detail-grid">
+
+            <!-- Contenu principal -->
+            <div class="detail-main">
+                <div class="detail-block">
+                    <h3><i class="fas fa-align-left"></i> Description</h3>
+                    <p>{{ project.description }}</p>
+                </div>
+
+                {% if project.tools %}
+                <div class="detail-block">
+                    <h3><i class="fas fa-wrench"></i> Outils & Technologies</h3>
+                    <div class="detail-tools">
+                        {% for tool in project.tools.split(',') %}
+                        <span class="tool-tag tool-tag--large">{{ tool.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h4><i class="fas fa-info-circle"></i> Informations</h4>
+                    <div class="sidebar-info">
+                        <div class="info-row">
+                            <span class="info-label">Thématique</span>
+                            <span class="info-value">{{ project.theme_label }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Niveau</span>
+                            <span class="info-value">{{ project.level }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Ajouté le</span>
+                            <span class="info-value">
+                                {{ project.created_at.strftime('%d/%m/%Y') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    {% if project.has_pdf %}
+                    <a href="{{ url_for('static', filename='pdfs/' + project.pdf_file) }}"
+                       class="btn btn--primary btn--full" target="_blank" download>
+                        <i class="fas fa-file-pdf"></i> Télécharger le rapport PDF
+                    </a>
+                    {% else %}
+                    <div class="no-pdf">
+                        <i class="fas fa-file-circle-xmark"></i>
+                        <p>Rapport PDF non disponible</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <a href="{{ url_for('projects.list_projects') }}"
+                   class="btn btn--outline btn--full">
+                    <i class="fas fa-arrow-left"></i> Retour aux projets
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="page-header-grid"></div>
+    <div class="container">
+        <div class="page-header-content">
+            <span class="section-tag">// Admin</span>
+            <h1 class="page-title">Dashboard <span class="accent">Admin</span></h1>
+            <p class="page-subtitle">Bienvenue, {{ current_user.username }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="admin-section section">
+    <div class="container">
+
+        <!-- Stats -->
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <i class="fas fa-folder-open"></i>
+                <div>
+                    <span class="stat-number">{{ total_projects }}</span>
+                    <span class="stat-label">Projets</span>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <span class="stat-number">{{ total_messages }}</span>
+                    <span class="stat-label">Messages</span>
+                </div>
+            </div>
+            <div class="admin-stat-card admin-stat-card--alert">
+                <i class="fas fa-bell"></i>
+                <div>
+                    <span class="stat-number">{{ unread_messages }}</span>
+                    <span class="stat-label">Non lus</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="admin-actions-grid">
+            <a href="{{ url_for('admin.add_project') }}" class="admin-action-card">
+                <i class="fas fa-plus-circle"></i>
+                <h3>Ajouter un projet</h3>
+                <p>Créer une nouvelle fiche projet avec PDF</p>
+            </a>
+            <a href="{{ url_for('admin.manage_projects') }}" class="admin-action-card">
+                <i class="fas fa-list"></i>
+                <h3>Gérer les projets</h3>
+                <p>Modifier ou supprimer des projets existants</p>
+            </a>
+            <a href="{{ url_for('admin.messages') }}" class="admin-action-card">
+                <i class="fas fa-inbox"></i>
+                <h3>Messages reçus</h3>
+                <p>{{ unread_messages }} message(s) non lu(s)</p>
+            </a>
+            <a href="{{ url_for('admin.logout') }}" class="admin-action-card admin-action-card--danger">
+                <i class="fas fa-right-from-bracket"></i>
+                <h3>Se déconnecter</h3>
+                <p>Fermer la session administrateur</p>
+            </a>
+        </div>
+
+        <!-- Messages récents -->
+        {% if recent_messages %}
+        <div class="admin-block">
+            <h3><i class="fas fa-clock"></i> Messages récents</h3>
+            <div class="messages-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Sujet</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for msg in recent_messages %}
+                        <tr class="{% if not msg.is_read %}row--unread{% endif %}">
+                            <td>{{ msg.name }}</td>
+                            <td>{{ msg.email }}</td>
+                            <td>{{ msg.subject | truncate(40) }}</td>
+                            <td>{{ msg.created_at.strftime('%d/%m/%Y') }}</td>
+                            <td>
+                                {% if msg.is_read %}
+                                <span class="status-badge status-badge--read">Lu</span>
+                                {% else %}
+                                <span class="status-badge status-badge--unread">Non lu</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.read_message', msg_id=msg.id) }}"
+                                   class="btn-sm">
+                                    <i class="fas fa-eye"></i> Lire
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}
